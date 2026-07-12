@@ -2,688 +2,599 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="이미지 분할, 압축, GIF 제작 등 누구나 무료로 사용할 수 있는 온라인 이미지 도구를 제공합니다." />
+  <meta name="keywords" content="무료 이미지 도구, 이미지 분할, 이미지 압축, GIF 제작, 온라인 이미지 편집" />
+  <title>무료 이미지 도구 모음 | heosoyoone</title>
+
+  <!-- Canonical & OG -->
+  <link rel="canonical" href="https://heosoyoone-jpg.github.io/" />
+  <meta property="og:title" content="무료 이미지 도구 모음" />
+  <meta property="og:description" content="이미지 분할, 압축, GIF 제작을 설치와 회원가입 없이 간편하게 이용하세요." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://heosoyoone-jpg.github.io/" />
+
+  <!-- Google AdSense -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3938535658741734"
      crossorigin="anonymous"></script>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="싹둑은 인스타그램 9분할, 3분할, 2분할 이미지를 클릭 한 번으로 만들어주는 무료 온라인 이미지 분할 도구입니다. 화질 저하 없이 즉시 분할, ZIP으로 한 번에 다운로드." />
-  <meta name="keywords" content="이미지 분할, 인스타그램 분할, 9분할, 3분할, 인스타 피드 분할, 이미지 자르기, 무료 이미지 편집" />
-  <title>싹둑 ✂️ — 무료 이미지 분할기 | 인스타그램 9분할·3분할·2분할</title>
 
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
 
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            brand: '#FFE000',
-            'brand-hover': '#F5D400',
-            ink: '#111111',
-            muted: '#6B7280',
-            surface: '#F9F9F7',
-            card: '#FFFFFF',
-          },
-          fontFamily: {
-            sans: ['Noto Sans KR', 'sans-serif'],
-          },
-          boxShadow: {
-            'yellow-glow': '0 8px 32px rgba(255,224,0,0.45)',
-          },
-        },
-      },
-    };
-  </script>
-
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-    body { font-family: 'Noto Sans KR', sans-serif; background-color: #F9F9F7; color: #111111; }
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background-color: #F9F9F7;
+      color: #111111;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
 
-    /* 가위 흔들림 */
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid #F0F0EE;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: #111111;
+      letter-spacing: -0.03em;
+    }
+    .logo span {
+      display: inline-block;
+      animation: wiggle 2.8s ease-in-out infinite;
+      transform-origin: 60% 60%;
+    }
     @keyframes wiggle {
       0%, 100% { transform: rotate(-8deg) scale(1); }
       40%       { transform: rotate(6deg) scale(1.18); }
       70%       { transform: rotate(-4deg) scale(1.1); }
     }
-    .scissor-anim { display: inline-block; animation: wiggle 2.8s ease-in-out infinite; transform-origin: 60% 60%; }
 
-    /* 드롭존 */
-    .dropzone {
-      border: 2.5px dashed #D1D5DB;
-      transition: border-color .2s ease, background-color .2s ease;
+    main { flex: 1; }
+
+    .hero {
+      text-align: center;
+      padding: 72px 24px 56px;
+      max-width: 680px;
+      margin: 0 auto;
     }
-    .dropzone:hover, .dropzone.drag-over {
+    .hero-badge {
+      display: inline-block;
+      background: #FFE000;
+      color: #111111;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 4px 14px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(1.75rem, 5vw, 2.75rem);
+      font-weight: 900;
+      line-height: 1.25;
+      color: #111111;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      font-size: 1rem;
+      color: #6B7280;
+      line-height: 1.75;
+      font-weight: 500;
+      max-width: 480px;
+      margin: 0 auto 36px;
+    }
+    .hero-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #FFE000;
+      color: #111111;
+      font-size: 1rem;
+      font-weight: 900;
+      padding: 16px 36px;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: background 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+      box-shadow: 0 6px 24px rgba(255,224,0,0.4);
+    }
+    .hero-btn:hover {
+      background: #F5D400;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 32px rgba(255,224,0,0.55);
+    }
+    .hero-btn:active { transform: translateY(0); }
+
+    .tools-section {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+    .tools-section h2 {
+      text-align: center;
+      font-size: 1.1rem;
+      font-weight: 900;
+      color: #111111;
+      margin-bottom: 32px;
+      letter-spacing: -0.01em;
+    }
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 720px) {
+      .tools-grid { grid-template-columns: 1fr; }
+    }
+    .tool-card {
+      background: #ffffff;
+      border: 1.5px solid #F0F0EE;
+      border-radius: 20px;
+      padding: 28px 24px;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+      display: block;
+    }
+    .tool-card:hover {
       border-color: #FFE000;
-      background-color: #FFFDE7;
+      transform: translateY(-4px);
+      box-shadow: 0 10px 28px rgba(255,224,0,0.3);
+    }
+    .tool-card .icon {
+      font-size: 2.25rem;
+      margin-bottom: 14px;
+      display: block;
+    }
+    .tool-card h3 {
+      font-size: 1rem;
+      font-weight: 900;
+      color: #111111;
+      margin-bottom: 6px;
+    }
+    .tool-card p {
+      font-size: 0.8rem;
+      color: #9CA3AF;
+      line-height: 1.6;
+      font-weight: 500;
+    }
+    .tool-card .badge {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #FFE000;
+      color: #111111;
     }
 
-    /* 액션 버튼 */
-    .action-btn {
-      transition: transform .18s cubic-bezier(.34,1.56,.64,1), box-shadow .18s ease;
+    .content-section {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 48px 24px 72px;
+      border-top: 1px solid #EBEBEB;
     }
-    .action-btn:hover { transform: translateY(-4px); box-shadow: 0 10px 28px rgba(255,224,0,.45); }
-    .action-btn:active { transform: translateY(0); }
-
-    /* 결과 카드 */
-    .result-card { transition: transform .15s ease, box-shadow .15s ease; }
-    .result-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,.1); }
-
-    /* 개별 다운로드 버튼 — hover 시 등장 */
-    .result-card .dl-btn { opacity: 0; transition: opacity .18s; }
-    .result-card:hover .dl-btn { opacity: 1; }
-
-    /* 슬라이스 카드 등장 */
-    @keyframes pop-in {
-      from { opacity: 0; transform: scale(.88); }
-      to   { opacity: 1; transform: scale(1); }
+    .content-section h2 {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: #111111;
+      margin-bottom: 12px;
     }
-    .pop-in { animation: pop-in .28s ease both; }
-
-    /* 스피너 */
-    @keyframes spin { to { transform: rotate(360deg); } }
-    .spinner { animation: spin .75s linear infinite; }
-
-    /* 페이드업 */
-    @keyframes fade-up {
-      from { opacity: 0; transform: translateY(20px); }
-      to   { opacity: 1; transform: translateY(0); }
+    .content-section p {
+      font-size: 0.9rem;
+      color: #6B7280;
+      line-height: 1.85;
+      font-weight: 400;
+      margin-bottom: 20px;
     }
-    .fade-up { animation: fade-up .45s ease both; }
 
-    /* ZIP 버튼 */
-    .zip-btn { transition: transform .18s ease, box-shadow .18s ease; }
-    .zip-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 32px rgba(255,224,0,.55); }
-    .zip-btn:active { transform: translateY(0); }
-    .zip-btn:disabled { opacity: .6; cursor: not-allowed; transform: none; box-shadow: none; }
-
-    /* 토스트 */
-    @keyframes toast-show { from { opacity:0; transform:translate(-50%,8px); } to { opacity:1; transform:translate(-50%,0); } }
-    @keyframes toast-hide { from { opacity:1; } to { opacity:0; } }
-    .toast-in  { animation: toast-show .25s ease forwards; }
-    .toast-out { animation: toast-hide .25s ease forwards; }
-
-    /* AdSense 플레이스홀더 */
-    .ad-placeholder {
-      background: #F3F4F6;
-      border: 1.5px dashed #D1D5DB;
-      border-radius: 10px;
+    footer {
+      background: #ffffff;
+      border-top: 1px solid #F0F0EE;
+      padding: 28px 24px;
+      text-align: center;
+    }
+    .footer-logo {
+      font-size: 1rem;
+      font-weight: 900;
+      color: #111111;
+      margin-bottom: 12px;
+    }
+    .footer-links {
       display: flex;
-      flex-direction: column;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      color: #9CA3AF;
+      gap: 8px 20px;
+      margin-bottom: 12px;
+    }
+    .footer-links a {
       font-size: 11px;
-      font-weight: 700;
-      letter-spacing: .04em;
-      text-transform: uppercase;
+      color: #9CA3AF;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font-weight: 500;
+      transition: color 0.15s;
+      cursor: pointer;
+    }
+    .footer-links a:hover { color: #111111; }
+    .footer-copy {
+      font-size: 10px;
+      color: #D1D5DB;
+      font-weight: 500;
     }
 
-    /* 아티클 본문 */
-    .article-body p { line-height: 1.85; color: #374151; }
-    .article-body h2 { font-size: 1.35rem; font-weight: 900; color: #111111; margin-bottom: .6rem; }
-    .article-body h3 { font-size: 1.05rem; font-weight: 700; color: #111111; margin-bottom: .4rem; }
+    /* 모달 공통 */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-box {
+      background: #ffffff;
+      border-radius: 24px;
+      width: 100%;
+      max-width: 520px;
+      max-height: 80vh;
+      overflow-y: auto;
+      padding: 36px 32px;
+      position: relative;
+    }
+    .modal-box h2 { font-size: 1.15rem; font-weight: 900; color: #111111; margin-bottom: 4px; }
+    .modal-box .modal-date { font-size: 11px; color: #9CA3AF; margin-bottom: 24px; font-weight: 500; }
+    .modal-box h3 { font-size: 0.9rem; font-weight: 700; color: #111111; margin-bottom: 6px; }
+    .modal-box p { font-size: 0.85rem; color: #6B7280; line-height: 1.8; margin-bottom: 16px; }
+    .modal-box a { color: #111111; text-decoration: underline; }
+    .modal-close-btn {
+      position: absolute; top: 18px; right: 20px;
+      background: none; border: none; cursor: pointer;
+      font-size: 1.1rem; color: #9CA3AF; font-weight: 700;
+      transition: color 0.15s;
+    }
+    .modal-close-btn:hover { color: #111111; }
+    .modal-confirm-btn {
+      width: 100%;
+      margin-top: 24px;
+      background: #FFE000;
+      color: #111111;
+      font-size: 0.95rem;
+      font-weight: 900;
+      padding: 14px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .modal-confirm-btn:hover { background: #F5D400; }
 
-    /* 노란 밑줄 강조 */
-    .hl {
-      background: linear-gradient(transparent 55%, #FFE000 55%);
-      padding-bottom: 1px;
+    @media (max-width: 480px) {
+      .hero { padding: 48px 20px 40px; }
+      .hero-btn { width: 100%; justify-content: center; }
+      .modal-box { padding: 28px 20px; }
     }
   </style>
 </head>
 
-<body class="min-h-screen">
+<body>
 
-  <!-- ══════════════════════════════════════
-       ① 최상단 광고 배너 (728×90)
-  ══════════════════════════════════════ -->
-  <!-- 상단 광고 영역 (애드센스 승인 후 ins 태그 삽입 예정) -->
-  <div id="ad-top" class="w-full flex justify-center bg-white px-4" style="min-height:0;overflow:hidden;">
-    <div style="width:100%;max-width:728px;"></div>
-  </div>
-
-  <!-- ══════════════════════════════════════
-       ② 헤더
-  ══════════════════════════════════════ -->
-  <header class="sticky top-0 z-40 bg-[#F9F9F7]/90 backdrop-blur-md border-b border-gray-100">
-    <div class="max-w-5xl mx-auto px-5 py-3 flex items-center justify-between">
-      <div class="flex items-center gap-2.5">
-        <a href="#" class="flex items-center gap-1.5 no-underline" aria-label="싹둑 홈">
-          <span class="text-2xl sm:text-3xl font-black tracking-tighter text-[#111111]">
-            싹둑<span class="scissor-anim ml-0.5" aria-hidden="true">✂️</span>
-          </span>
-        </a>
-        <span class="hidden sm:inline-flex items-center bg-[#FFE000] text-[#111111] text-[10px] font-black px-2.5 py-0.5 rounded-full">
-          100% 무료
-        </span>
-      </div>
-      <p class="text-[11px] sm:text-xs text-gray-400 font-medium hidden sm:block tracking-tight">
-        회원가입 없음 · 무제한 사용 · 서버 전송 없음
-      </p>
-    </div>
+  <!-- 헤더 -->
+  <header>
+    <div class="logo">이미지 도구 모음 <span>🛠️</span></div>
   </header>
 
-  <!-- ══════════════════════════════════════
-       ③ 히어로 + 워크스페이스
-  ══════════════════════════════════════ -->
-  <main id="app" class="max-w-3xl mx-auto px-4 sm:px-6">
+  <main>
+    <!-- 히어로 -->
+    <section class="hero">
+      <span class="hero-badge">100% 무료</span>
+      <h1>무료 이미지 도구 모음</h1>
+      <p>이미지 분할, 압축, GIF 제작 등 누구나 무료로 사용할 수 있는 온라인 이미지 도구를 제공합니다.</p>
+      <a href="#tools" class="hero-btn">
+        무료 이미지 도구 둘러보기 ↓
+      </a>
+    </section>
 
-    <!-- 히어로 카피 -->
-    <section class="text-center pt-12 pb-8">
-      <h1 class="text-3xl sm:text-5xl font-black leading-snug sm:leading-tight mb-3">
-        복잡한 설정 없이,<br>
-        <span class="hl">클릭 한 번</span>으로 끝나는 이미지 분할
-      </h1>
-      <p class="text-gray-500 text-sm sm:text-base font-medium max-w-lg mx-auto leading-relaxed">
-        인스타그램 9분할·3분할·2분할을 화질 저하 없이 즉시 분할하고<br class="hidden sm:block">
-        ZIP 파일로 한 번에 다운로드하세요.
+    <!-- 도구 카드 -->
+    <section class="tools-section" id="tools">
+      <h2>제공 중인 도구</h2>
+      <div class="tools-grid">
+
+        <!-- 싹둑 -->
+        <a href="https://heosoyoone-jpg.github.io/-ssagduk/" class="tool-card" target="_blank" rel="noopener">
+          <span class="icon">✂️</span>
+          <h3>싹둑 — 이미지 분할기</h3>
+          <p>이미지를 2·3·9분할하고 ZIP으로 한 번에 저장하세요.</p>
+          <span class="badge">서비스 중</span>
+        </a>
+
+        <!-- 압축짤 -->
+        <a href="https://compjjal.netlify.app/" class="tool-card" target="_blank" rel="noopener">
+          <span class="icon">🗜️</span>
+          <h3>압축짤 — 이미지 압축기</h3>
+          <p>이미지 용량을 줄이고 JPG·PNG·WebP 형식으로 변환하세요.</p>
+          <span class="badge">서비스 중</span>
+        </a>
+
+        <!-- 팝짤 -->
+        <a href="https://popjjal.vercel.app/" class="tool-card" target="_blank" rel="noopener">
+          <span class="icon">🍿</span>
+          <h3>팝짤 — GIF 제작기</h3>
+          <p>여러 장의 사진으로 간편하게 GIF·움짤을 만드세요.</p>
+          <span class="badge">서비스 중</span>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- 공통 소개 -->
+    <section class="content-section">
+      <h2>왜 이 도구들을 만들었나요?</h2>
+      <p>
+        온라인 이미지 도구를 사용하다 보면 복잡한 가입 절차나 과도한 사용 제한 때문에 간단한 작업도 번거롭게 느껴지는 경우가 있습니다.
+        이 페이지에서 소개하는 도구들은 그런 불편함 없이 누구나 무료로 이용할 수 있도록 만들었습니다.
+      </p>
+      <p>
+        싹둑, 압축짤, 팝짤은 각각 이미지 분할, 압축, GIF 제작에 집중한 도구입니다.
+        각 서비스에서의 파일 처리 및 저장 방식은 해당 서비스 안내와 개인정보처리방침을 따릅니다.
       </p>
     </section>
 
-    <!-- 업로드 드롭존 -->
-    <section id="upload-section" class="mb-6">
-      <div
-        id="dropzone"
-        class="dropzone rounded-3xl bg-white cursor-pointer flex flex-col items-center justify-center"
-        style="min-height:280px;"
-        role="button"
-        tabindex="0"
-        aria-label="이미지 업로드 영역"
-        onclick="document.getElementById('file-input').click()"
-        ondragover="handleDragOver(event)"
-        ondragleave="handleDragLeave(event)"
-        ondrop="handleDrop(event)"
-        onkeydown="if(event.key==='Enter'||event.key===' ')document.getElementById('file-input').click()"
-      >
-        <!-- 기본 상태 -->
-        <div id="dz-default" class="flex flex-col items-center gap-3 py-12 px-6 text-center">
-          <div class="w-20 h-20 rounded-2xl bg-[#FFE000] flex items-center justify-center text-4xl shadow-lg shadow-yellow-200">
-            🖼️
-          </div>
-          <div>
-            <p class="text-base sm:text-lg font-bold text-[#111111] mb-1">이미지를 이곳에 끌어다 놓거나</p>
-            <p class="text-gray-400 font-medium text-sm">클릭해서 업로드하세요</p>
-          </div>
-          <p class="text-xs text-gray-300 font-medium">JPG · PNG · WEBP · GIF | 파일 크기 제한 없음</p>
-        </div>
-
-        <!-- 미리보기 상태 (숨김) -->
-        <div id="dz-preview" class="hidden w-full flex-col items-center gap-4 p-6">
-          <div class="relative w-full max-w-xs mx-auto">
-            <img id="preview-img" src="" alt="업로드된 이미지 미리보기"
-              class="w-full rounded-2xl object-contain max-h-56 shadow-md" />
-            <button
-              onclick="resetAll(event)"
-              class="absolute top-2 right-2 bg-black/60 hover:bg-black/80 text-white text-xs font-bold px-3 py-1 rounded-full transition"
-              aria-label="이미지 다시 선택"
-            >✕ 다시 선택</button>
-          </div>
-          <p id="file-info" class="text-xs text-gray-400 font-medium text-center"></p>
-        </div>
-      </div>
-
-      <input type="file" id="file-input" accept="image/*" class="hidden" onchange="handleFileSelect(event)" />
-    </section>
-
-    <!-- 액션 버튼 (이미지 로드 후 표시) -->
-    <section id="action-section" class="hidden fade-up mb-8">
-      <p class="text-center text-[11px] font-black text-gray-400 uppercase tracking-widest mb-4">분할 방식 선택</p>
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-
-        <!-- 2분할 -->
-        <button class="action-btn bg-white border-2 border-gray-100 hover:border-[#FFE000] rounded-2xl p-5 text-left group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFE000]"
-          onclick="splitImage(2,1)" aria-label="2분할">
-          <div class="text-3xl mb-3">↔️</div>
-          <p class="font-black text-lg text-[#111111] mb-0.5">2분할</p>
-          <p class="text-xs text-gray-400 font-medium mb-3">가로 슬라이드용</p>
-          <div class="flex gap-1">
-            <div class="h-7 flex-1 bg-[#FFE000]/30 group-hover:bg-[#FFE000]/70 rounded-md transition-colors"></div>
-            <div class="h-7 flex-1 bg-[#FFE000]/30 group-hover:bg-[#FFE000]/70 rounded-md transition-colors"></div>
-          </div>
-        </button>
-
-        <!-- 3분할 -->
-        <button class="action-btn bg-white border-2 border-gray-100 hover:border-[#FFE000] rounded-2xl p-5 text-left group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFE000]"
-          onclick="splitImage(3,1)" aria-label="3분할">
-          <div class="text-3xl mb-3">📱</div>
-          <p class="font-black text-lg text-[#111111] mb-0.5">3분할</p>
-          <p class="text-xs text-gray-400 font-medium mb-3">인스타 1줄 피드용</p>
-          <div class="flex gap-1">
-            <div class="h-7 flex-1 bg-[#FFE000]/30 group-hover:bg-[#FFE000]/70 rounded-md transition-colors"></div>
-            <div class="h-7 flex-1 bg-[#FFE000]/30 group-hover:bg-[#FFE000]/70 rounded-md transition-colors"></div>
-            <div class="h-7 flex-1 bg-[#FFE000]/30 group-hover:bg-[#FFE000]/70 rounded-md transition-colors"></div>
-          </div>
-        </button>
-
-        <!-- 9분할 -->
-        <button class="action-btn bg-[#FFE000] border-2 border-[#FFE000] hover:bg-[#F5D400] hover:border-[#F5D400] rounded-2xl p-5 text-left group relative overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]"
-          onclick="splitImage(3,3)" aria-label="9분할">
-          <span class="absolute top-2.5 right-2.5 text-[9px] font-black bg-[#111111] text-white px-2 py-0.5 rounded-full tracking-wide">인기</span>
-          <div class="text-3xl mb-3">🔲</div>
-          <p class="font-black text-lg text-[#111111] mb-0.5">9분할</p>
-          <p class="text-xs text-[#111111]/50 font-medium mb-3">인스타 3×3 피드용</p>
-          <div class="grid grid-cols-3 gap-0.5">
-            <div class="h-4 bg-[#111111]/15 group-hover:bg-[#111111]/25 rounded-sm transition-colors"></div>
-            <div class="h-4 bg-[#111111]/15 group-hover:bg-[#111111]/25 rounded-sm transition-colors"></div>
-            <div class="h-4 bg-[#111111]/15 group-hover:bg-[#111111]/25 rounded-sm transition-colors"></div>
-            <div class="h-4 bg-[#111111]/15 group-hover:bg-[#111111]/25 rounded-sm transition-colors"></div>
-            <div class="h-4 bg-[#111111]/15 group-hover:bg-[#111111]/25 rounded-sm transition-colors"></div>
-            <div class="h-4 bg-[#111111]/15 group-hover:bg-[#111111]/25 rounded-sm transition-colors"></div>
-            <div class="h-4 bg-[#111111]/15 group-hover:bg-[#111111]/25 rounded-sm transition-colors"></div>
-            <div class="h-4 bg-[#111111]/15 group-hover:bg-[#111111]/25 rounded-sm transition-colors"></div>
-            <div class="h-4 bg-[#111111]/15 group-hover:bg-[#111111]/25 rounded-sm transition-colors"></div>
-          </div>
-        </button>
-
+    <!-- 싹둑 상세 -->
+    <section class="content-section">
+      <h2>✂️ 싹둑 — 이미지 분할기</h2>
+      <p>
+        싹둑은 하나의 이미지를 2분할·3분할·9분할로 빠르게 나눠주는 무료 온라인 도구입니다.
+        인스타그램 피드를 파노라마처럼 꾸미거나, 카드뉴스형 슬라이드를 만들 때 유용합니다.
+        설치 없이 브라우저에서 바로 사용 가능하며, 분할된 이미지를 ZIP 파일로 한 번에 다운로드할 수 있습니다.
+      </p>
+      <p>
+        특히 인스타그램에서 9분할(3×3) 피드를 사용하면 프로필 화면이 하나의 큰 이미지처럼 보이는 효과를 낼 수 있어,
+        콘텐츠 크리에이터나 브랜드 계정에서 자주 활용하는 방식입니다. 싹둑은 복잡한 설정 없이 이미지를 업로드하고
+        버튼 하나만 누르면 즉시 분할이 완료됩니다. 분할된 결과물은 원본에 가까운 고화질 JPG 형식으로 저장됩니다.
+      </p>
+      <h3 style="font-size:1rem;font-weight:900;color:#111111;margin:20px 0 10px;">이미지 분할은 어떤 상황에 활용할 수 있을까요?</h3>
+      <p>
+        <strong>인스타그램 파노라마 피드를 만들 때</strong> — 가로로 긴 이미지를 3분할 또는 9분할로 나누면 인스타그램 프로필 피드에서 연속된 이미지를 배치하는 데 활용할 수 있습니다.
+      </p>
+      <p>
+        <strong>카드뉴스나 슬라이드 콘텐츠를 제작할 때</strong> — 하나의 긴 인포그래픽을 여러 장의 슬라이드로 나눠 올리면, 여러 장으로 구성된 콘텐츠는 정보를 단계적으로 전달하고 사용자가 내용을 자연스럽게 넘겨보도록 구성하는 데 도움이 될 수 있습니다.
+      </p>
+      <p>
+        <strong>블로그나 쇼핑몰 상세 페이지에 활용할 때</strong> — 넓은 배너 이미지나 상품 상세 이미지를 적절한 크기로 분할해 업로드하면, 페이지 구성이 더 깔끔해지고 모바일 환경에서도 보기 편해집니다.
+      </p>
+      <div style="margin-top:24px;">
+        <a href="https://heosoyoone-jpg.github.io/-ssagduk/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;background:#FFE000;color:#111111;font-size:0.9rem;font-weight:900;padding:13px 28px;border-radius:999px;text-decoration:none;transition:background 0.15s;">
+          ✂️ 싹둑으로 이미지 분할하기
+        </a>
       </div>
     </section>
 
-    <!-- 로딩 -->
-    <div id="loading-section" class="hidden text-center py-16">
-      <div class="inline-flex items-center gap-3">
-        <div class="spinner w-7 h-7 rounded-full border-4 border-[#FFE000] border-t-transparent"></div>
-        <span class="text-base font-bold text-gray-500">이미지를 싹둑 자르는 중…</span>
+    <!-- 압축짤 상세 -->
+    <section class="content-section">
+      <h2>이미지 용량은 가볍게, 활용은 더 편하게 — 압축짤 🗜️</h2>
+      <p>
+        블로그, 홈페이지, 온라인 쇼핑몰 등에 고용량 이미지를 많이 사용하면 페이지 로딩 속도가 느려질 수 있습니다.
+        특히 모바일 환경에서는 이미지 용량이 클수록 데이터 소모가 많아지고, 페이지가 열리는 데 시간이 걸려
+        방문자가 이탈하는 원인이 되기도 합니다. 이미지 용량을 적절히 줄이는 것은 웹페이지 운영에서
+        생각보다 중요한 요소입니다.
+      </p>
+      <p>
+        압축짤은 여러 장의 이미지를 한 번에 업로드해 용량을 줄이고 최적화할 수 있는 무료 온라인 도구입니다.
+        JPG, PNG, WebP 세 가지 형식으로 변환할 수 있으며, 결과물을 ZIP 파일로 한 번에 다운로드할 수 있어
+        여러 이미지를 한꺼번에 처리할 때 편리합니다.
+      </p>
+      <p>
+        특히 WebP는 JPG나 PNG에 비해 비교적 적은 용량으로 품질을 최대한 유지하는 데 유용한 형식입니다.
+        현재 대부분의 웹브라우저에서 지원되며, 블로그나 쇼핑몰 상품 이미지를 WebP로 변환해 사용하면
+        페이지 로딩 속도 개선에 도움이 될 수 있습니다. 별도의 프로그램 설치나 회원가입 없이
+        웹브라우저에서 바로 이용할 수 있습니다.
+      </p>
+      <h3 style="font-size:1rem;font-weight:900;color:#111111;margin:20px 0 10px;">이미지 압축은 언제 필요할까요?</h3>
+      <p>
+        <strong>블로그에 사진을 여러 장 업로드할 때</strong> — 카메라나 스마트폰으로 찍은 사진은 원본 용량이 수 MB에 달하는 경우가 많습니다. 블로그에 이런 이미지를 여러 장 올리면 포스팅 로딩이 느려질 수 있습니다. 업로드 전에 미리 압축해두면 블로그 속도를 보다 쾌적하게 유지하는 데 도움이 됩니다.
+      </p>
+      <p>
+        <strong>홈페이지 로딩 속도를 개선하고 싶을 때</strong> — 홈페이지에 사용하는 이미지 용량이 클수록 첫 페이지가 열리는 시간이 길어집니다. 방문자 입장에서는 로딩이 느린 사이트를 기다리기보다 뒤로 가기를 누르는 경우가 많습니다. 이미지를 적절히 압축해 사용하면 페이지 속도 개선에 기여할 수 있습니다.
+      </p>
+      <p>
+        <strong>온라인 쇼핑몰 상품 이미지를 등록할 때</strong> — 상품 이미지는 구매 결정에 중요한 역할을 하지만, 용량이 너무 크면 상품 페이지 로딩이 느려질 수 있습니다. 압축짤로 이미지 용량을 줄이면 고품질 결과물을 유지하면서 더 빠르게 로딩되는 상품 페이지를 만드는 데 도움이 됩니다.
+      </p>
+      <p>
+        <strong>이메일이나 메신저로 이미지를 전송할 때</strong> — 이메일 첨부 파일 용량 제한이나 메신저 파일 전송 속도 문제로 고화질 이미지를 바로 보내기 어려운 경우가 있습니다. 압축짤로 미리 용량을 줄여두면 전송이 한결 편리해집니다.
+      </p>
+      <p>
+        <strong>JPG·PNG 이미지를 WebP 형식으로 변환하고 싶을 때</strong> — WebP 형식은 비교적 작은 용량으로도 선명한 이미지를 표현할 수 있어 웹 최적화에 유리합니다. 압축짤에서 기존 JPG나 PNG 파일을 WebP로 변환해 사용하면 이미지 관리가 더 편리해질 수 있습니다.
+      </p>
+      <div style="margin-top:24px;">
+        <a href="https://compjjal.netlify.app/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;background:#FFE000;color:#111111;font-size:0.9rem;font-weight:900;padding:13px 28px;border-radius:999px;text-decoration:none;transition:background 0.15s;">
+          🗜️ 압축짤로 이미지 용량 줄이기
+        </a>
       </div>
-    </div>
+    </section>
 
-    <!-- 결과 영역 -->
-    <section id="result-section" class="hidden fade-up pb-2">
-      <div class="flex items-center justify-between mb-4">
-        <div>
-          <h2 class="text-lg font-black text-[#111111]">✅ 분할 완료!</h2>
-          <p id="result-desc" class="text-xs text-gray-400 font-medium mt-0.5"></p>
-        </div>
-        <button onclick="resetAll(null)"
-          class="text-xs text-gray-400 hover:text-[#111111] font-bold underline underline-offset-4 transition">
-          처음부터
-        </button>
-      </div>
-
-      <!-- 그리드 -->
-      <div id="result-grid" class="gap-2"></div>
-
-      <!-- ZIP 다운로드 버튼 -->
-      <div class="mt-8 mb-4 text-center">
-        <button id="zip-btn" onclick="downloadZip()"
-          class="zip-btn inline-flex items-center gap-3 bg-[#FFE000] hover:bg-[#F5D400] text-[#111111] font-black text-base sm:text-lg px-10 py-4 rounded-full shadow-lg shadow-yellow-200 focus:outline-none focus-visible:ring-4 focus-visible:ring-yellow-300">
-          <span class="text-xl">📦</span>
-          전체 ZIP으로 다운로드
-        </button>
-        <p class="text-[10px] text-gray-300 mt-2 font-medium">ssagduk_slice_1.jpg, slice_2.jpg … 형태로 저장됩니다</p>
-      </div>
-
-      <!-- 하단 광고 영역 (애드센스 승인 후 ins 태그 삽입 예정) -->
-      <div id="ad-bottom" class="flex justify-center" style="min-height:0;overflow:hidden;">
-        <div style="width:336px;max-width:100%;"></div>
+    <!-- 팝짤 상세 -->
+    <section class="content-section">
+      <h2>사진 여러 장을 움직이는 콘텐츠로 — 팝짤 🍿</h2>
+      <p>
+        GIF·움짤은 여러 장의 이미지를 순서대로 빠르게 재생해 짧은 움직임을 표현하는 이미지 형식입니다.
+        영상처럼 소리는 없지만 정지된 사진보다 움직임을 보여주기 편리해,
+        블로그 후기, 제품 사용 과정, 전후 비교, SNS 콘텐츠 등 다양한 용도로 활용됩니다.
+      </p>
+      <p>
+        팝짤은 별도의 영상 편집 프로그램이나 전문 지식 없이도 사진 여러 장으로 간단한 GIF·움짤을 만들 수 있는
+        무료 온라인 도구입니다. 이미지를 업로드하고 순서를 설정한 뒤, 재생 속도와 결과물 크기를 조절하면
+        완성된 GIF를 바로 미리 확인하고 다운로드할 수 있습니다.
+      </p>
+      <p>
+        GIF는 특별한 플러그인 없이 대부분의 웹브라우저와 메신저에서 바로 재생되기 때문에,
+        공유하기 편리하다는 장점이 있습니다. 제품 사용 전후를 비교하거나, 요리·운동·만들기 과정을
+        단계별로 보여주는 짧은 튜토리얼을 만들 때도 유용하게 활용할 수 있습니다.
+        별도의 프로그램 설치나 회원가입 없이 웹브라우저에서 바로 이용할 수 있습니다.
+      </p>
+      <h3 style="font-size:1rem;font-weight:900;color:#111111;margin:20px 0 10px;">GIF·움짤은 어디에 활용할 수 있을까요?</h3>
+      <p>
+        <strong>제품이나 서비스의 사용 과정을 짧게 보여줄 때</strong> — 텍스트나 정지 이미지로 설명하기 어려운 조작 과정이나 사용 방법을 GIF로 만들면, 내용을 직관적으로 전달하는 데 활용할 수 있습니다. 앱 사용법, 기기 조작 순서, 제품 기능 안내 등에 유용합니다.
+      </p>
+      <p>
+        <strong>운동, 요리, 만들기 등의 과정을 단계별로 보여줄 때</strong> — 완성 사진 한 장보다 만드는 과정이 담긴 움짤이 정보를 단계적으로 전달하는 데 도움이 됩니다. 레시피 블로그나 DIY 튜토리얼, 운동 자세 가이드 등에서 활용할 수 있습니다.
+      </p>
+      <p>
+        <strong>전후 변화를 비교할 때</strong> — 다이어트 전후, 인테리어 전후, 보정 전후처럼 두 상태를 번갈아 보여주는 GIF는 변화를 직관적으로 전달하는 데 편리합니다. 정지 이미지를 나란히 놓는 것보다 움직임으로 변화를 보여줄 수 있습니다.
+      </p>
+      <p>
+        <strong>블로그 글에서 생동감 있는 설명이 필요할 때</strong> — 긴 설명 대신 과정을 담은 짧은 GIF 하나가 독자의 이해를 도울 수 있습니다. 글과 함께 시각적인 설명을 덧붙이고 싶을 때 활용할 수 있습니다.
+      </p>
+      <p>
+        <strong>SNS에서 움직이는 콘텐츠를 만들 때</strong> — 피드를 스크롤하다 움직이는 이미지는 사용자 시선을 자연스럽게 끄는 데 도움이 될 수 있습니다. 팝짤로 간단한 GIF 콘텐츠를 만들어 활용해 보세요.
+      </p>
+      <div style="margin-top:24px;">
+        <a href="https://popjjal.vercel.app/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;background:#FFE000;color:#111111;font-size:0.9rem;font-weight:900;padding:13px 28px;border-radius:999px;text-decoration:none;transition:background 0.15s;">
+          🍿 팝짤로 GIF 만들기
+        </a>
       </div>
     </section>
 
   </main>
 
-  <!-- ══════════════════════════════════════
-       ④ SEO 아티클 영역
-  ══════════════════════════════════════ -->
-  <article class="max-w-3xl mx-auto px-4 sm:px-6 pt-12 pb-16 border-t border-gray-200 mt-8">
-    <div class="article-body space-y-8">
-
-      <header>
-        <p class="text-[11px] font-black text-gray-400 uppercase tracking-widest mb-2">사용 가이드 &amp; 활용 팁</p>
-        <h2 style="font-size:1.55rem;font-weight:900;line-height:1.35;color:#111111;margin-bottom:.75rem;">
-          인스타그램 3×3 피드 분할,<br>
-          <span class="hl">싹둑</span>으로 1초 만에 해결하는 방법
-        </h2>
-      </header>
-
-      <section>
-        <h3>왜 이미지를 분할해서 올려야 할까요?</h3>
-        <p>
-          인스타그램과 스레드(Threads)에서 콘텐츠를 운영하다 보면, 하나의 넓은 이미지나 인포그래픽을 여러 장의 슬라이드로 잘라 올리는 '분할 피드' 기법을 흔히 보게 됩니다.
-          이 방식은 단순히 보기 좋은 것을 넘어, 실질적인 마케팅 효과를 가집니다.
-          팔로워가 카드를 한 장씩 넘기는 과정에서 체류 시간이 늘어나고, 알고리즘이 '관심도 높은 콘텐츠'로 인식해 더 많은 노출을 이끌어내기 때문입니다.
-          특히 3분할(1×3) 또는 9분할(3×3) 형태로 업로드된 게시물은 프로필 피드에서 하나의 커다란 파노라마처럼 보이는 시각적 임팩트를 만들어내, 첫 방문자의 팔로우 전환율을 높이는 데 효과적입니다.
-        </p>
-      </section>
-
-      <section>
-        <h3>기존 도구의 문제점과 싹둑의 차별점</h3>
-        <p>
-          기존의 이미지 분할 도구들은 대부분 두 가지 문제를 안고 있습니다. 하나는 사용량 제한과 광고, 다른 하나는 서버에 이미지를 업로드하는 과정에서 발생하는 개인 정보 우려입니다.
-          싹둑은 이 두 가지를 모두 해결합니다. 모든 이미지 처리는 100% 브라우저 내에서 Canvas API를 통해 이루어지기 때문에, 여러분의 이미지는 절대 외부 서버로 전송되지 않습니다.
-          회원 가입도, 로그인도, 설치도 필요 없습니다. 페이지를 열고, 이미지를 끌어다 놓고, 버튼 하나만 누르면 원본 화질 그대로 분할된 이미지를 ZIP으로 받아볼 수 있습니다.
-        </p>
-      </section>
-
-      <section>
-        <h3>싹둑 3단계 사용법 — 30초면 충분합니다</h3>
-        <p>
-          사용 방법은 매우 단순합니다. 먼저 분할하고 싶은 이미지를 업로드 영역에 드래그하거나 클릭해서 선택합니다.
-          그 다음 원하는 분할 방식을 선택하세요. 가로 슬라이드 콘텐츠라면 <strong>2분할</strong>, 인스타 카드뉴스 스타일은 <strong>3분할</strong>, 프로필 피드 전체를 채우는 파노라마 효과를 원한다면 <strong>9분할(3×3)</strong>이 적합합니다.
-          버튼을 클릭하면 즉시 분할된 이미지들이 화면에 그리드 형태로 표시되고, '전체 ZIP으로 다운로드' 버튼 하나로 모든 파일을 압축해서 받을 수 있습니다.
-          각 조각에 마우스를 올리면 개별 파일을 따로 저장하는 것도 가능합니다.
-        </p>
-      </section>
-
-      <section>
-        <h3>어떤 콘텐츠에 가장 잘 어울리나요?</h3>
-        <p>
-          싹둑은 인스타그램 운영자뿐 아니라 블로그 운영자, 유튜브 썸네일 제작자, 온라인 쇼핑몰 상세페이지 제작자 등 다양한 크리에이터에게 유용합니다.
-          긴 인포그래픽을 여러 장의 블로그 이미지로 나누거나, 넓은 배너 이미지를 두 장의 가로 슬라이드로 분리하는 데도 손쉽게 활용할 수 있습니다.
-          JPEG(최고 품질 95%) 형태로 저장되므로 화질 열화 없이 원본에 가까운 결과물을 얻을 수 있습니다.
-          별도의 그래픽 프로그램 없이도 전문가 수준의 분할 작업이 가능하다는 것, 그것이 싹둑이 존재하는 이유입니다.
-        </p>
-      </section>
-
-    </div>
-  </article>
-
-  <!-- ══════════════════════════════════════
-       ⑤ 푸터
-  ══════════════════════════════════════ -->
-  <footer class="border-t border-gray-200 bg-white">
-    <div class="max-w-5xl mx-auto px-5 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div class="flex items-center gap-1.5">
-        <span class="text-xl font-black tracking-tight">싹둑</span>
-        <span class="scissor-anim text-xl" aria-hidden="true">✂️</span>
-        <span class="ml-2 text-xs text-gray-300 font-medium">© 2025 Ssagduk</span>
-      </div>
-      <nav class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2" aria-label="푸터 네비게이션">
-        <a href="#" onclick="openPrivacy(event)" class="text-xs text-gray-400 hover:text-[#111111] font-medium underline underline-offset-4 transition">개인정보처리방침</a>
-        <a href="#" class="text-xs text-gray-400 hover:text-[#111111] font-medium underline underline-offset-4 transition">이용약관</a>
-        <a href="https://mail.google.com/mail/?view=cm&to=heosoyoone@gmail.com" target="_blank" rel="noopener" class="text-xs text-gray-400 hover:text-[#111111] font-medium underline underline-offset-4 transition">이메일 문의 · heosoyoone@gmail.com</a>
-      </nav>
-      <p class="text-[10px] text-gray-300 font-medium text-center sm:text-right">
-        모든 처리는 브라우저 내에서만 이루어집니다 🔒
-      </p>
-    </div>
+  <!-- 푸터 -->
+  <footer>
+    <div class="footer-logo">이미지 도구 모음 🛠️</div>
+    <nav class="footer-links">
+      <a href="#" onclick="openPrivacy(event)" id="privacy-link">개인정보처리방침</a>
+      <a href="#" onclick="openTerms(event)" id="terms-link">이용약관</a>
+      <a href="https://mail.google.com/mail/?view=cm&to=heosoyoone@gmail.com" target="_blank" rel="noopener">
+        이메일 문의 · heosoyoone@gmail.com
+      </a>
+    </nav>
+    <p class="footer-copy">© 2026 heosoyoone<br>각 도구의 파일 처리 방식은 해당 서비스 안내와 개인정보처리방침을 따릅니다.</p>
   </footer>
 
   <!-- 개인정보처리방침 모달 -->
-  <div id="privacy-modal" class="fixed inset-0 z-50 hidden items-center justify-center px-4" style="background:rgba(0,0,0,0.45);">
-    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-lg max-h-[80vh] overflow-y-auto p-8 relative">
-      <button onclick="closePrivacy()" class="absolute top-5 right-5 text-gray-400 hover:text-[#111111] text-xl font-bold transition" aria-label="닫기">✕</button>
-      <h2 class="text-xl font-black text-[#111111] mb-1">개인정보처리방침</h2>
-      <p class="text-xs text-gray-400 font-medium mb-6">최종 수정일: 2025년 7월</p>
+  <div id="privacy-modal"
+       class="modal-overlay"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="privacy-modal-title">
+    <div class="modal-box">
+      <button class="modal-close-btn" id="privacy-close-btn" onclick="closePrivacy()" aria-label="닫기">✕</button>
+      <h2 id="privacy-modal-title">개인정보처리방침</h2>
+      <p class="modal-date">최종 수정일: 2026년 7월</p>
 
-      <div class="space-y-5 text-sm text-gray-600 leading-relaxed">
-        <section>
-          <h3 class="font-bold text-[#111111] mb-1">1. 수집하는 개인정보</h3>
-          <p>싹둑은 별도의 회원가입이나 로그인 없이 이용할 수 있습니다. 서비스 이용 과정에서 사용자가 업로드하는 이미지는 서버로 전송되지 않으며, 모든 처리는 사용자의 브라우저 내에서만 이루어집니다. 따라서 이미지 파일은 당사에 의해 수집되거나 저장되지 않습니다.</p>
-        </section>
+      <h3>1. 서비스 안내</h3>
+      <p>본 사이트는 별도의 회원가입이나 로그인 없이 이용할 수 있는 무료 이미지 도구 포털입니다. 싹둑, 압축짤, 팝짤 등 외부 또는 하위 서비스로 연결하는 역할을 하며, 본 포털 자체에서는 사용자가 도구 카드나 링크를 클릭하는 과정에서 이미지 파일을 직접 수집하거나 저장하지 않습니다. 각 서비스에서 업로드한 이미지와 파일의 처리 및 저장 방식은 해당 서비스 안내와 개인정보처리방침을 따릅니다.</p>
 
-        <section>
-          <h3 class="font-bold text-[#111111] mb-1">2. 광고 서비스 및 쿠키</h3>
-          <p>본 서비스는 향후 Google AdSense 등 제3자 광고 서비스를 이용할 수 있습니다. 광고 서비스를 이용할 경우, Google을 포함한 제3자 광고 사업자는 광고 제공을 위해 쿠키(Cookie)를 사용할 수 있습니다.</p>
-          <p class="mt-2">쿠키를 통해 사용자의 이전 웹사이트 방문 기록을 기반으로 관심사에 맞는 맞춤 광고가 표시될 수 있습니다. 사용자는 <a href="https://adssettings.google.com" target="_blank" rel="noopener" class="text-[#111111] underline underline-offset-2 hover:text-yellow-600">Google 광고 설정</a>에서 맞춤 광고 사용 여부를 직접 관리하거나 해제할 수 있습니다.</p>
-          <p class="mt-2">광고 서비스 제공 과정에서는 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" class="text-[#111111] underline underline-offset-2 hover:text-yellow-600">Google의 개인정보처리방침</a>이 적용될 수 있습니다.</p>
-        </section>
+      <h3>2. 광고 서비스 및 쿠키</h3>
+      <p>본 서비스는 Google AdSense 등 제3자 광고 서비스를 이용할 수 있습니다. Google을 포함한 제3자 광고 사업자는 광고 제공을 위해 쿠키(Cookie)를 사용할 수 있으며, 사용자의 이전 방문 기록을 기반으로 맞춤 광고가 표시될 수 있습니다.</p>
+      <p>사용자는 <a href="https://adssettings.google.com" target="_blank" rel="noopener">Google 광고 설정</a>에서 맞춤 광고 사용 여부를 관리하거나 해제할 수 있습니다. 광고 서비스 제공 과정에서 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google의 개인정보처리방침</a>이 적용될 수 있습니다.</p>
 
-        <section>
-          <h3 class="font-bold text-[#111111] mb-1">3. 쿠키 관리</h3>
-          <p>사용자는 브라우저 설정을 통해 쿠키 저장을 거부하거나 삭제할 수 있습니다. 단, 쿠키를 비활성화할 경우 일부 서비스 이용에 제한이 생길 수 있습니다.</p>
-        </section>
+      <h3>3. 쿠키 관리</h3>
+      <p>브라우저 설정을 통해 쿠키를 거부하거나 삭제할 수 있습니다. 단, 쿠키 비활성화 시 일부 서비스 이용에 제한이 생길 수 있습니다.</p>
 
-        <section>
-          <h3 class="font-bold text-[#111111] mb-1">4. 개인정보처리방침 변경</h3>
-          <p>본 방침은 법령 또는 서비스 변경에 따라 업데이트될 수 있으며, 변경 시 본 페이지를 통해 공지합니다.</p>
-        </section>
+      <h3>4. 문의</h3>
+      <p>개인정보 관련 문의는 <a href="https://mail.google.com/mail/?view=cm&to=heosoyoone@gmail.com" target="_blank" rel="noopener">heosoyoone@gmail.com</a>으로 연락해 주세요.</p>
 
-        <section>
-          <h3 class="font-bold text-[#111111] mb-1">5. 문의</h3>
-          <p>개인정보 관련 문의는 <a href="https://mail.google.com/mail/?view=cm&to=heosoyoone@gmail.com" target="_blank" rel="noopener" class="text-[#111111] underline underline-offset-2 hover:text-yellow-600">heosoyoone@gmail.com</a>으로 연락해 주세요.</p>
-        </section>
-      </div>
-
-      <button onclick="closePrivacy()" class="mt-8 w-full bg-[#FFE000] hover:bg-[#F5D400] text-[#111111] font-black py-3 rounded-full transition">확인</button>
+      <button class="modal-confirm-btn" onclick="closePrivacy()">확인</button>
     </div>
   </div>
 
-  <!-- 토스트 -->
-  <div id="toast" class="fixed bottom-8 left-1/2 -translate-x-1/2 bg-[#111111] text-white text-sm font-bold px-6 py-3 rounded-full shadow-2xl z-50 hidden whitespace-nowrap"></div>
+  <!-- 이용약관 모달 -->
+  <div id="terms-modal"
+       class="modal-overlay"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="terms-modal-title">
+    <div class="modal-box">
+      <button class="modal-close-btn" id="terms-close-btn" onclick="closeTerms()" aria-label="닫기">✕</button>
+      <h2 id="terms-modal-title">이용약관</h2>
+      <p class="modal-date">시행일: 2026년 7월</p>
 
-  <!-- ══════════════════════════════════════
-       JAVASCRIPT
-  ══════════════════════════════════════ -->
+      <h3>제1조 서비스 안내</h3>
+      <p>본 사이트는 무료 온라인 이미지 도구를 소개하고 각 서비스로 연결하는 포털입니다.</p>
+
+      <h3>제2조 이용자의 책임</h3>
+      <p>사용자는 본인이 저작권 및 이용 권한을 보유한 이미지와 파일만 사용해야 합니다. 타인의 저작권, 초상권, 상표권 및 기타 권리를 침해해서는 안 됩니다. 각 도구를 통해 제작하거나 변환한 결과물에 대한 책임은 사용자에게 있습니다.</p>
+
+      <h3>제3조 서비스 이용</h3>
+      <p>각 도구의 기능, 처리 방식, 지원 파일 형식 및 저장 방식은 해당 서비스의 안내와 정책을 따릅니다. 브라우저, 운영체제, 기기 성능 및 파일 크기에 따라 처리 속도와 결과가 달라질 수 있습니다.</p>
+
+      <h3>제4조 책임 제한</h3>
+      <p>파일 변환이나 이미지 처리 과정에서 발생할 수 있는 품질 변화, 파일 손상, 다운로드 오류 또는 데이터 손실에 대해 운영자가 결과를 보장하지 않습니다. 중요한 원본 파일은 서비스 이용 전 별도로 보관할 것을 권장합니다.</p>
+
+      <h3>제5조 서비스 변경</h3>
+      <p>사이트 및 각 도구의 기능, 디자인, 정책은 서비스 개선이나 운영 상황에 따라 변경되거나 중단될 수 있습니다.</p>
+
+      <h3>제6조 문의</h3>
+      <p>서비스 관련 문의: <a href="https://mail.google.com/mail/?view=cm&to=heosoyoone@gmail.com" target="_blank" rel="noopener">heosoyoone@gmail.com</a></p>
+
+      <button class="modal-confirm-btn" onclick="closeTerms()">확인</button>
+    </div>
+  </div>
+
   <script>
-    'use strict';
-
-    let uploadedImage = null;
-    let slicedBlobs   = [];
-    let currentCols   = 0;
-    let currentRows   = 0;
-
-    /* ── 유틸 ── */
-    function $(id) { return document.getElementById(id); }
-
-    function showToast(msg, ms = 2500) {
-      const el = $('toast');
-      el.textContent = msg;
-      el.classList.remove('hidden', 'toast-out');
-      el.classList.add('toast-in');
-      setTimeout(() => {
-        el.classList.add('toast-out');
-        setTimeout(() => el.classList.add('hidden'), 260);
-      }, ms);
-    }
-
-    function fmtBytes(b) {
-      if (b < 1024)    return b + ' B';
-      if (b < 1048576) return (b / 1024).toFixed(1) + ' KB';
-      return (b / 1048576).toFixed(1) + ' MB';
-    }
-
-    /* ── 드래그 & 드롭 ── */
-    function handleDragOver(e) {
-      e.preventDefault();
-      $('dropzone').classList.add('drag-over');
-    }
-    function handleDragLeave() {
-      $('dropzone').classList.remove('drag-over');
-    }
-    function handleDrop(e) {
-      e.preventDefault();
-      $('dropzone').classList.remove('drag-over');
-      const file = e.dataTransfer.files[0];
-      if (file && file.type.startsWith('image/')) loadImageFile(file);
-      else showToast('⚠️ 이미지 파일만 업로드할 수 있어요.');
-    }
-
-    /* ── 파일 선택 ── */
-    function handleFileSelect(e) {
-      const file = e.target.files[0];
-      if (file) loadImageFile(file);
-    }
-
-    /* ── 이미지 로드 ── */
-    function loadImageFile(file) {
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        const img = new Image();
-        img.onload = () => {
-          uploadedImage = img;
-          $('preview-img').src = ev.target.result;
-          $('file-info').textContent =
-            `${file.name}  ·  ${img.width} × ${img.height} px  ·  ${fmtBytes(file.size)}`;
-
-          // 드롭존 전환
-          $('dz-default').classList.add('hidden');
-          $('dz-preview').classList.remove('hidden');
-          $('dz-preview').classList.add('flex');
-
-          // 액션 버튼 표시
-          $('action-section').classList.remove('hidden');
-
-          // 이전 결과 숨김
-          $('result-section').classList.add('hidden');
-          slicedBlobs = [];
-        };
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    /* ── 이미지 분할 ── */
-    function splitImage(cols, rows) {
-      if (!uploadedImage) return;
-      currentCols = cols;
-      currentRows = rows;
-      slicedBlobs = [];
-
-      $('loading-section').classList.remove('hidden');
-      $('result-section').classList.add('hidden');
-
-      setTimeout(() => {
-        const img    = uploadedImage;
-        const sliceW = Math.floor(img.width  / cols);
-        const sliceH = Math.floor(img.height / rows);
-        const total  = cols * rows;
-        const done   = new Array(total);
-        let   count  = 0;
-
-        for (let r = 0; r < rows; r++) {
-          for (let c = 0; c < cols; c++) {
-            const idx    = r * cols + c;
-            const canvas = document.createElement('canvas');
-            canvas.width  = sliceW;
-            canvas.height = sliceH;
-            canvas.getContext('2d').drawImage(
-              img,
-              c * sliceW, r * sliceH, sliceW, sliceH,
-              0, 0, sliceW, sliceH
-            );
-            canvas.toBlob((blob) => {
-              done[idx] = blob;
-              if (++count === total) {
-                slicedBlobs = done;
-                $('loading-section').classList.add('hidden');
-                renderResults(cols, rows, sliceW, sliceH);
-              }
-            }, 'image/jpeg', 0.95);
-          }
-        }
-      }, 40);
-    }
-
-    /* ── 결과 렌더링 ── */
-    function renderResults(cols, rows, sliceW, sliceH) {
-      const label =
-        cols === 2 ? '2분할 (가로 슬라이드용)' :
-        rows === 1 ? '3분할 (인스타 1줄 피드용)' :
-                     '9분할 (인스타 3×3 피드용)';
-
-      $('result-desc').textContent =
-        `${label} · 조각 크기 ${sliceW} × ${sliceH} px`;
-
-      const grid = $('result-grid');
-      grid.innerHTML = '';
-      grid.style.cssText = `display:grid;grid-template-columns:repeat(${cols},1fr);gap:8px;`;
-
-      slicedBlobs.forEach((blob, i) => {
-        const url  = URL.createObjectURL(blob);
-        const card = document.createElement('div');
-        card.className = 'result-card relative rounded-xl overflow-hidden bg-white border border-gray-100 shadow-sm pop-in';
-        card.style.animationDelay = `${i * 35}ms`;
-
-        // 이미지
-        const imgEl = document.createElement('img');
-        imgEl.src   = url;
-        imgEl.alt   = `분할 이미지 조각 ${i + 1}`;
-        imgEl.style.cssText = 'display:block;width:100%;aspect-ratio:1/1;object-fit:cover;';
-
-        // 번호 뱃지
-        const badge = document.createElement('div');
-        badge.className = 'absolute top-2 left-2 bg-black/55 text-white text-[10px] font-bold px-2 py-0.5 rounded-full backdrop-blur-sm';
-        badge.textContent = `#${i + 1}`;
-
-        // 개별 저장 버튼
-        const dlBtn = document.createElement('button');
-        dlBtn.className = 'dl-btn absolute bottom-2 right-2 bg-[#FFE000] hover:bg-[#F5D400] text-[#111111] text-[10px] font-black px-2.5 py-1 rounded-full shadow transition';
-        dlBtn.textContent = '⬇ 저장';
-        dlBtn.setAttribute('aria-label', `조각 ${i + 1} 개별 저장`);
-        dlBtn.onclick = (e) => {
-          e.stopPropagation();
-          const a = document.createElement('a');
-          a.href     = url;
-          a.download = `ssagduk_slice_${i + 1}.jpg`;
-          a.click();
-        };
-
-        card.append(imgEl, badge, dlBtn);
-        grid.appendChild(card);
-      });
-
-      const resultSection = $('result-section');
-      resultSection.classList.remove('hidden');
-      setTimeout(() => resultSection.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
-    }
-
-    /* ── ZIP 다운로드 ── */
-    async function downloadZip() {
-      if (!slicedBlobs.length) return;
-      const btn = $('zip-btn');
-      btn.disabled = true;
-      btn.innerHTML = '<span class="text-xl">⏳</span> 압축 중…';
-
-      try {
-        const zip    = new JSZip();
-        const folder = zip.folder('싹둑_이미지분할');
-        slicedBlobs.forEach((blob, i) => folder.file(`ssagduk_slice_${i + 1}.jpg`, blob));
-
-        const content = await zip.generateAsync({ type: 'blob' });
-        const a       = document.createElement('a');
-        a.href     = URL.createObjectURL(content);
-        a.download = `싹둑_${currentCols}x${currentRows}분할.zip`;
-        a.click();
-        URL.revokeObjectURL(a.href);
-        showToast('🎉 ZIP 다운로드 완료!');
-      } catch (err) {
-        showToast('❌ 다운로드 중 오류가 발생했어요.');
-        console.error(err);
-      }
-
-      btn.disabled = false;
-      btn.innerHTML = '<span class="text-xl">📦</span> 전체 ZIP으로 다운로드';
-    }
-
     /* ── 개인정보처리방침 모달 ── */
+    var _privacyOpener = null;
+
     function openPrivacy(e) {
       if (e) e.preventDefault();
-      const m = $('privacy-modal');
-      m.classList.remove('hidden');
-      m.classList.add('flex');
+      _privacyOpener = e ? e.currentTarget : null;
+      var modal = document.getElementById('privacy-modal');
+      modal.classList.add('open');
       document.body.style.overflow = 'hidden';
+      document.getElementById('privacy-close-btn').focus();
     }
     function closePrivacy() {
-      const m = $('privacy-modal');
-      m.classList.add('hidden');
-      m.classList.remove('flex');
+      document.getElementById('privacy-modal').classList.remove('open');
       document.body.style.overflow = '';
+      if (_privacyOpener) { _privacyOpener.focus(); _privacyOpener = null; }
     }
     document.getElementById('privacy-modal').addEventListener('click', function(e) {
       if (e.target === this) closePrivacy();
     });
 
-    /* ── 리셋 ── */
-    function resetAll(e) {
-      if (e) e.stopPropagation();
-      uploadedImage = null;
-      slicedBlobs   = [];
+    /* ── 이용약관 모달 ── */
+    var _termsOpener = null;
 
-      $('file-input').value = '';
-      $('preview-img').src  = '';
-      $('dz-default').classList.remove('hidden');
-      $('dz-preview').classList.add('hidden');
-      $('dz-preview').classList.remove('flex');
-      $('action-section').classList.add('hidden');
-      $('result-section').classList.add('hidden');
-      $('loading-section').classList.add('hidden');
-      $('result-grid').innerHTML = '';
-
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    function openTerms(e) {
+      if (e) e.preventDefault();
+      _termsOpener = e ? e.currentTarget : null;
+      var modal = document.getElementById('terms-modal');
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      document.getElementById('terms-close-btn').focus();
     }
+    function closeTerms() {
+      document.getElementById('terms-modal').classList.remove('open');
+      document.body.style.overflow = '';
+      if (_termsOpener) { _termsOpener.focus(); _termsOpener = null; }
+    }
+    document.getElementById('terms-modal').addEventListener('click', function(e) {
+      if (e.target === this) closeTerms();
+    });
+
+    /* ── ESC 키로 모달 닫기 ── */
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        if (document.getElementById('privacy-modal').classList.contains('open')) closePrivacy();
+        if (document.getElementById('terms-modal').classList.contains('open')) closeTerms();
+      }
+    });
   </script>
+
 </body>
 </html>
